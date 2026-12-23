@@ -26,38 +26,42 @@ Export an entire project or selected parts as **STL, 3MF, or FBX**. For 3D print
 
 Save editable projects in ChillCAD's native **JSON** format to retain their structure and parameters.
 
-## AI agents and MCP
+# AI agents and MCP
 
-ChillCAD includes a local **Model Context Protocol (MCP)** server that lets compatible AI agents work directly with the running editor.
+ChillCAD includes a local MCP server for inspecting and editing models,
+controlling the interface, capturing screenshots, and saving projects.
 
-Describe the part you need, then let an agent create objects, adjust dimensions, organize the scene, perform boolean operations, inspect the result, and export the model. You can continue editing the same project manually.
-
-Agents can:
-
-- Inspect the project, object hierarchy, dimensions, and editable shape parameters.
-- Create and modify batches of parametric objects.
-- Move, rotate, scale, mirror, duplicate, group, and combine parts.
-- Control the camera and capture viewport images to check their work.
-- Open, save, and export projects.
-- Use the editor's undo/redo history. Modeling operations respect locked objects.
-
-### Connecting an agent
-
-MCP requires a **desktop build or the Unity Editor**. It is not included in Android, iOS, or WebGL builds.
+## Connect
 
 1. Open **Settings → Additional settings → Connect AI agent (MCP)**.
-2. Copy the connection prompt shown in the window.
-3. Configure a compatible MCP client on the same computer using **Streamable HTTP**, the displayed server address, and the supplied Bearer token.
-4. Give the agent a modeling task.
+2. Enable **MCP server**.
+3. Connect using **Streamable HTTP** and the URL shown in ChillCAD.
 
-The default address is `http://127.0.0.1:8231/mcp`. If that port is occupied, ChillCAD selects another available port; always use the address shown in the connection window.
+Default URL: `http://127.0.0.1:8231/mcp`
 
-The server provides a modeling guide through `csg://guide`, tools for discovering shapes and their parameters, background job tracking, and viewport screenshots for checking results.
+No token or Authorization header is required. If the default port is busy,
+use the actual URL displayed in the main menu.
 
-Example task:
+The MCP client must run on the same computer as ChillCAD.
 
-> Create a 60 × 40 × 3 mm mounting plate with four 4 mm through-holes, each centered 6 mm from the adjacent edges. Save it as “Mounting plate” and export an STL.
+## Instructions for agents
 
----
+First call `csg_get_state` and read `csg://guide`.
+Inspect `csg_list_shapes` and `csg_get_shape` before modeling.
+
+Preserve the current project. Poll `csg_job` until long operations finish,
+verify results with `csg_screenshot`, and save using
+`csg_project` with `action=save`.
+
+Coordinates are XYZ with Z up. Lengths are in millimeters.
+
+Use `csg_ui` to inspect and operate the interface.
+Use `csg_screenshot` with `view=interface` to capture the complete UI.
+
+## Local access
+
+While enabled, local programs can read and modify projects through MCP.
+The server listens only on loopback and validates Host and browser Origin.
+Disable the server in settings to stop access.
 
 Created by **Hippo Games**.
