@@ -1,5 +1,6 @@
-# ChillCAD: Relaxing 3D Modeling
+![ChillCAD — 3D modeling](Assets/banner-500x80.png)
 
+# ChillCAD: Relaxing 3D Modeling
 ChillCAD is a simple, fast 3D modeling app for your phone or tablet.
 
 Design practical parts, experiment with shapes, and prepare models for 3D printing. Start with parametric objects, adjust their dimensions, combine them, and refine your design with controls made for touchscreens.
