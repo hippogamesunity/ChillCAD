@@ -1,11 +1,26 @@
 ![ChillCAD — 3D modeling](Assets/banner-500x80.png)
 
 # ChillCAD: Relaxing 3D Modeling
-ChillCAD is a simple, fast 3D modeling app for your phone or tablet.
 
-Design practical parts, experiment with shapes, and prepare models for 3D printing. Start with parametric objects, adjust their dimensions, combine them, and refine your design with controls made for touchscreens.
+ChillCAD is a simple, fast 3D modeling app for Windows, Android, iPhone, and iPad.
 
-[Get it on Google Play](https://play.google.com/store/apps/details?id=com.hippogames.chillcad)
+Design practical parts, experiment with shapes, and prepare models for 3D printing. Start with parametric objects, adjust their dimensions, and combine them using Boolean operations.
+
+Work offline, without an account, using mouse, keyboard, or touch controls.
+
+## Download
+
+Get ChillCAD from the official store for your device:
+
+| Platform | Download |
+| --- | --- |
+| iPhone & iPad | [Download on the App Store](https://apps.apple.com/app/id6850168061) |
+| Android | [Get it on Google Play](https://play.google.com/store/apps/details?id=com.hippogames.chillcad) |
+| Windows | [Get it from Microsoft Store](https://apps.microsoft.com/detail/9PJD93QRZLB0) |
+
+## Documentation
+
+Visit the [ChillCAD Wiki](https://github.com/hippogamesunity/ChillCAD/wiki) for documentation and [controls and keyboard shortcuts](https://github.com/hippogamesunity/ChillCAD/wiki/Controls-and-keyboard-shortcuts).
 
 ## Key features
 
